@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvellous ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
+        :root {
+            --pink: #ff6b9d;
+            --purple: #a855f7;
+            --blue: #60a5fa;
+            --yellow: #fbbf24;
+            --teal: #2dd4bf;
+            --orange: #fb923c;
+            --bg: #0f0f1a;
+            --card-bg: #1a1a2e;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(168, 85, 247, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255, 107, 157, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 80%, rgba(96, 165, 250, 0.10) 0%, transparent 50%),
+                radial-gradient(ellipse at 10% 90%, rgba(251, 191, 36, 0.08) 0%, transparent 45%),
+                var(--bg);
+        }
+
+        /* Floating emoji particles */
+        .particles {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: floatUp linear infinite;
+            opacity: 0.35;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.35;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) scale(1);
+                opacity: 0.45;
+            }
+            90% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--pink), var(--purple));
+            border-radius: 10px;
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header / Hero */
+        .hero {
+            text-align: center;
+            padding: 40px 20px 30px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 107, 157, 0.15);
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            color: var(--pink);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 107, 157, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 107, 157, 0.4);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ff6b9d, #a855f7, #60a5fa, #fbbf24);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Countdown Timer */
+        .countdown-wrapper {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .countdown-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(20px);
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .countdown-item {
+            text-align: center;
+            min-width: 60px;
+        }
+
+        .countdown-item .number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--pink);
+            line-height: 1;
+        }
+
+        .countdown-item .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .countdown-separator {
+            font-size: 2rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            animation: blink 1s step-end infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0.2;
+            }
+        }
+
+        /* Card sections */
+        .section {
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .section:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        .section:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        .section:nth-child(4) {
+            animation-delay: 0.5s;
+        }
+        .section:nth-child(5) {
+            animation-delay: 0.6s;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(20px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: 24px 24px 0 0;
+            opacity: 0.7;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+            border-color: rgba(255, 107, 157, 0.25);
+        }
+
+        .card-pink::before {
+            background: linear-gradient(90deg, #ff6b9d, #ff9a9e);
+        }
+        .card-purple::before {
+            background: linear-gradient(90deg, #a855f7, #c084fc);
+        }
+        .card-blue::before {
+            background: linear-gradient(90deg, #60a5fa, #93c5fd);
+        }
+        .card-yellow::before {
+            background: linear-gradient(90deg, #fbbf24, #fcd34d);
+        }
+        .card-teal::before {
+            background: linear-gradient(90deg, #2dd4bf, #5eead4);
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title .emoji-icon {
+            font-size: 1.6rem;
+        }
+
+        /* Info grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: scale(1.02);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .info-text h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .info-text p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Tags / Interests */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tag {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            cursor: default;
+            border: 1px solid transparent;
+        }
+
+        .tag:hover {
+            transform: scale(1.06);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .tag-anime {
+            background: rgba(255, 107, 157, 0.15);
+            color: #ff6b9d;
+            border-color: rgba(255, 107, 157, 0.3);
+        }
+        .tag-kdrama {
+            background: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+        .tag-romance {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+        .tag-laugh {
+            background: rgba(45, 212, 191, 0.15);
+            color: #2dd4bf;
+            border-color: rgba(45, 212, 191, 0.3);
+        }
+        .tag-anger {
+            background: rgba(251, 146, 60, 0.15);
+            color: #fb923c;
+            border-color: rgba(251, 146, 60, 0.3);
+        }
+
+        /* Personality traits */
+        .trait-bar {
+            margin-bottom: 16px;
+        }
+
+        .trait-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .trait-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trait-percent {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .trait-track {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .trait-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .trait-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .fill-pink {
+            background: linear-gradient(90deg, #ff6b9d, #ff9a9e);
+            width: 85%;
+        }
+        .fill-purple {
+            background: linear-gradient(90deg, #a855f7, #c084fc);
+            width: 95%;
+        }
+        .fill-blue {
+            background: linear-gradient(90deg, #60a5fa, #93c5fd);
+            width: 75%;
+        }
+        .fill-yellow {
+            background: linear-gradient(90deg, #fbbf24, #fcd34d);
+            width: 90%;
+        }
+
+        /* Quote / footer */
+        .quote-card {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.08), rgba(168, 85, 247, 0.08));
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            border-radius: 24px;
+            position: relative;
+        }
+
+        .quote-card .big-quote {
+            font-size: 4rem;
+            line-height: 1;
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: 'Poppins', sans-serif;
+            color: var(--pink);
+        }
+
+        .quote-card p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .quote-card .signature {
+            margin-top: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-style: normal;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer .heart {
+            color: var(--pink);
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .card {
+                padding: 20px;
+            }
+            .countdown-card {
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 16px 20px;
+                gap: 12px;
+            }
+            .countdown-separator {
+                display: none;
+            }
+            .countdown-item .number {
+                font-size: 1.6rem;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .countdown-item {
+                min-width: 45px;
+            }
+            .countdown-item .number {
+                font-size: 1.3rem;
+            }
+            .tags-container {
+                gap: 8px;
+            }
+            .tag {
+                padding: 8px 14px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="bg-gradient"></div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-badge">
+                ✨ Meet the Legend ✨
+            </div>
+            <h1>Marvellous</h1>
+            <p class="subtitle">A whole mood. A whole vibe. A whole person. 💫</p>
+
+            <!-- Countdown to Birthday -->
+            <div class="countdown-wrapper">
+                <div class="countdown-card" id="countdownCard">
+                    <div class="countdown-item">
+                        <div class="number" id="countDays">--</div>
+                        <div class="label">Days</div>
+                    </div>
+                    <span class="countdown-separator">:</span>
+                    <div class="countdown-item">
+                        <div class="number" id="countHours">--</div>
+                        <div class="label">Hours</div>
+                    </div>
+                    <span class="countdown-separator">:</span>
+                    <div class="countdown-item">
+                        <div class="number" id="countMins">--</div>
+                        <div class="label">Mins</div>
+                    </div>
+                    <span class="countdown-separator">:</span>
+                    <div class="countdown-item">
+                        <div class="number" id="countSecs">--</div>
+                        <div class="label">Secs</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Basic Info -->
+        <section class="section">
+            <div class="card card-pink">
+                <h2 class="card-title"><span class="emoji-icon">📋</span> The Basics</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">🎂</div>
+                        <div class="info-text">
+                            <h4>Birthday</h4>
+                            <p>September 22nd</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🔢</div>
+                        <div class="info-text">
+                            <h4>Turning</h4>
+                            <p>16 years old 🎉</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-text">
+                            <h4>From</h4>
+                            <p>Akwa Ibom, Nigeria 🇳🇬</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">😤</div>
+                        <div class="info-text">
+                            <h4>Anger Issues</h4>
+                            <p>Yes, but don't test it 😅</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">😂</div>
+                        <div class="info-text">
+                            <h4>Laughs</h4>
+                            <p>A LOT. All the time. 💀</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🤭</div>
+                        <div class="info-text">
+                            <h4>Ugly?</h4>
+                            <p>Allegedly... but we know the truth 😌</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Favorites / Interests -->
+        <section class="section">
+            <div class="card card-purple">
+                <h2 class="card-title"><span class="emoji-icon">🎬</span> Things I'm Obsessed With</h2>
+                <div class="tags-container">
+                    <span class="tag tag-anime">🎌 Anime</span>
+                    <span class="tag tag-kdrama">🇰🇷 K-Drama</span>
+                    <span class="tag tag-romance">💕 Teen Romance</span>
+                    <span class="tag tag-laugh">😂 Laughing at Everything</span>
+                    <span class="tag tag-anger">😤 Having Anger Issues (but it's part of the charm)</span>
+                    <span class="tag tag-anime">🏴‍☠️ One Piece?</span>
+                    <span class="tag tag-kdrama">📺 Binge-watching</span>
+                    <span class="tag tag-romance">📖 Teen Romance Novels</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personality Meter -->
+        <section class="section">
+            <div class="card card-blue">
+                <h2 class="card-title"><span class="emoji-icon">📊</span> Personality Meter</h2>
+                <div class="trait-bar">
+                    <div class="trait-header">
+                        <span class="trait-label">😂 Laughing Level</span>
+                        <span class="trait-percent">95%</span>
+                    </div>
+                    <div class="trait-track">
+                        <div class="trait-fill fill-purple" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="trait-bar">
+                    <div class="trait-header">
+                        <span class="trait-label">😤 Anger Level</span>
+                        <span class="trait-percent">85%</span>
+                    </div>
+                    <div class="trait-track">
+                        <div class="trait-fill fill-pink" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="trait-bar">
+                    <div class="trait-header">
+                        <span class="trait-label">💕 Romance Enthusiasm</span>
+                        <span class="trait-percent">90%</span>
+                    </div>
+                    <div class="trait-track">
+                        <div class="trait-fill fill-yellow" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div class="trait-bar">
+                    <div class="trait-header">
+                        <span class="trait-label">✨ Overall Marvellous-ness</span>
+                        <span class="trait-percent">100%</span>
+                    </div>
+                    <div class="trait-track">
+                        <div class="trait-fill fill-blue" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote -->
+        <section class="section">
+            <div class="quote-card">
+                <span class="big-quote">"</span>
+                <p>
+                    They call me ugly, but I know I'm a masterpiece in progress.<br>
+                    Angry? Sometimes. Laughing? Always.<br>
+                    From Akwa Ibom with a heart full of anime, K-dramas, and teen romance dreams.
+                </p>
+                <div class="signature">— Marvellous 💖</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            Made with <span class="heart">❤️</span> for Marvellous —
+            <span id="footerNote">who is absolutely NOT ugly, just saying.</span>
+        </footer>
+
+    </div>
+
+    <script>
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        const emojis = ['😂', '🎌', '💕', '📺', '😤', '🤭', '✨', '🎂', '🇰🇷', '🌸', '💖', '🌟', '😌', '📚', '🎬'];
+
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('span');
+            particle.className = 'particle';
+            particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
+            particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            particle.style.animationDelay = (Math.random() * 15) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Countdown to September 22
+        function updateCountdown() {
+            const now = new Date();
+            let targetYear = now.getFullYear();
+            const targetDate = new Date(targetYear, 8, 22, 0, 0, 0); // September is month 8 (0-indexed)
+
+            // If birthday has passed this year, target next year
+            if (now > targetDate) {
+                targetDate.setFullYear(targetYear + 1);
+            }
+
+            const diff = targetDate - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('countDays').textContent = String(days).padStart(2, '0');
+            document.getElementById('countHours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('countMins').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('countSecs').textContent = String(seconds).padStart(2, '0');
+
+            // Update footer note if it's birthday
+            if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
+                document.getElementById('footerNote').textContent =
+                    'HAPPY BIRTHDAY MARVELLOUS! 🎉🎂🎈 You are 16 now!';
+                document.getElementById('footerNote').style.fontWeight = '700';
+                document.getElementById('footerNote').style.background =
+                    'linear-gradient(135deg, #ff6b9d, #fbbf24)';
+                document.getElementById('footerNote').style.webkitBackgroundClip = 'text';
+                document.getElementById('footerNote').style.webkitTextFillColor = 'transparent';
+            } else if (days <= 7) {
+                document.getElementById('footerNote').textContent =
+                    `Birthday in ${days} days! Getting closer 🎉`;
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Add a fun tilt effect on cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / centerY * 3;
+                const rotateY = (x - centerX) / centerX * 3;
+                card.style.transform = `perspective(1000px) rotateX(${-rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            });
+        });
+    </script>
+</body>
+</html>
