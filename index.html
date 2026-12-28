@@ -872,8 +872,9 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
 
-        // Add a fun tilt effect on cards
-        document.querySelectorAll('.card').forEach(card => {
+        // Add a fun tilt effect on cards only when motion is allowed.
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!prefersReducedMotion) document.querySelectorAll('.card').forEach(card => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
